@@ -1,14 +1,38 @@
 <mxfile host="Electron" pages="2">
   <diagram id="u4CCGu01hgBQcGrvs3xA" name="Archivos_Leonida">
-    <mxGraphModel dx="1955" dy="1679" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
+        <mxCell id="WP2uDc7UX3EDZmSBv99_-1" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" value="WinForms" vertex="1">
+          <mxGeometry height="86" width="160" x="380" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="WP2uDc7UX3EDZmSBv99_-2" parent="WP2uDc7UX3EDZmSBv99_-1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="?" vertex="1">
+          <mxGeometry height="26" width="160" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="WP2uDc7UX3EDZmSBv99_-3" parent="WP2uDc7UX3EDZmSBv99_-1" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;labelPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="8" width="160" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="WP2uDc7UX3EDZmSBv99_-4" parent="WP2uDc7UX3EDZmSBv99_-1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="?" vertex="1">
+          <mxGeometry height="26" width="160" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="WP2uDc7UX3EDZmSBv99_-5" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" value="WinForms" vertex="1">
+          <mxGeometry height="86" width="160" x="130" y="410" as="geometry" />
+        </mxCell>
+        <mxCell id="WP2uDc7UX3EDZmSBv99_-6" parent="WP2uDc7UX3EDZmSBv99_-5" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="?" vertex="1">
+          <mxGeometry height="26" width="160" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="WP2uDc7UX3EDZmSBv99_-7" parent="WP2uDc7UX3EDZmSBv99_-5" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;labelPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="8" width="160" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="WP2uDc7UX3EDZmSBv99_-8" parent="WP2uDc7UX3EDZmSBv99_-5" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="?" vertex="1">
+          <mxGeometry height="26" width="160" y="60" as="geometry" />
+        </mxCell>
       </root>
     </mxGraphModel>
   </diagram>
   <diagram name="TDAs" id="kXp3cU0-zr-DXMGpNnuc">
-    <mxGraphModel dx="448" dy="385" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+    <mxGraphModel dx="373" dy="320" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -27,7 +51,7 @@
         <mxCell id="BIRp0inneysUV12slQHa-3" parent="BIRp0inneysUV12slQHa-1" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
           <mxGeometry height="8" width="220" y="80" as="geometry" />
         </mxCell>
-        <mxCell id="BIRp0inneysUV12slQHa-4" parent="BIRp0inneysUV12slQHa-1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;div&gt;+ Constructor(): void&lt;/div&gt;+ VerFrente(): T&lt;div&gt;+ VerFinal(): T&lt;/div&gt;&lt;div&gt;+ AgregarAlFrente( dato: T): void&lt;/div&gt;&lt;div&gt;+ AgregarAlFinal( dato: T): void&lt;/div&gt;&lt;div&gt;+ SacarElFrente(): T&lt;/div&gt;&lt;div&gt;+ SacarElFinal(): T&lt;/div&gt;&lt;div&gt;+ Tamaño(): int&lt;/div&gt;&lt;div&gt;+ EstaVacia(): bool&lt;/div&gt;&lt;div&gt;+ RecorrerYExtraerContenido(): string&lt;/div&gt;" vertex="1">
+        <mxCell id="BIRp0inneysUV12slQHa-4" parent="BIRp0inneysUV12slQHa-1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;div&gt;+ Constructor(): void&lt;/div&gt;+ VerFrente(): T&lt;div&gt;+ VerFinal(): T&lt;/div&gt;&lt;div&gt;+ AgregarAlFrente( dato: T): bool&lt;/div&gt;&lt;div&gt;+ AgregarAlFinal( dato: T): bool&lt;/div&gt;&lt;div&gt;+ SacarElFrente(): T?&lt;/div&gt;&lt;div&gt;+ SacarElFinal(): T?&lt;/div&gt;&lt;div&gt;+ Tamaño(): int&lt;/div&gt;&lt;div&gt;+ EstaVacia(): bool&lt;/div&gt;&lt;div&gt;+ RecorrerYExtraerContenido(): string&lt;/div&gt;" vertex="1">
           <mxGeometry height="162" width="220" y="88" as="geometry" />
         </mxCell>
         <mxCell id="KEzxkBmdrdR_H2yFHy9K-1" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" value="PilaConBicola&amp;lt;T&amp;gt;" vertex="1">
@@ -39,7 +63,7 @@
         <mxCell id="KEzxkBmdrdR_H2yFHy9K-3" parent="KEzxkBmdrdR_H2yFHy9K-1" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
           <mxGeometry height="8" width="220" y="50" as="geometry" />
         </mxCell>
-        <mxCell id="KEzxkBmdrdR_H2yFHy9K-4" parent="KEzxkBmdrdR_H2yFHy9K-1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;div&gt;&lt;div&gt;+ Constructor(): void&lt;/div&gt;&lt;/div&gt;+ VerCima(): T&lt;div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;+ Apilar( dato: T): void&lt;/span&gt;&lt;/div&gt;&lt;div&gt;+ Desapilar(): T&lt;/div&gt;&lt;div&gt;+ Tamaño(): int&lt;/div&gt;&lt;div&gt;+ EstaVacia(): bool&lt;/div&gt;&lt;div&gt;+&amp;nbsp;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;RecorrerYExtraerContenido(): string&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;" vertex="1">
+        <mxCell id="KEzxkBmdrdR_H2yFHy9K-4" parent="KEzxkBmdrdR_H2yFHy9K-1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;div&gt;&lt;div&gt;+ Constructor(): void&lt;/div&gt;&lt;/div&gt;+ VerCima(): T&lt;div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;+ Apilar( dato: T): bool&lt;/span&gt;&lt;/div&gt;&lt;div&gt;+ Desapilar(): T?&lt;/div&gt;&lt;div&gt;+ Tamaño(): int&lt;/div&gt;&lt;div&gt;+ EstaVacia(): bool&lt;/div&gt;&lt;div&gt;+&amp;nbsp;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;RecorrerYExtraerContenido(): string&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;" vertex="1">
           <mxGeometry height="112" width="220" y="58" as="geometry" />
         </mxCell>
         <mxCell id="KEzxkBmdrdR_H2yFHy9K-5" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" value="ColaConBicola&amp;lt;T&amp;gt;" vertex="1">
@@ -51,7 +75,7 @@
         <mxCell id="KEzxkBmdrdR_H2yFHy9K-7" parent="KEzxkBmdrdR_H2yFHy9K-5" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
           <mxGeometry height="8" width="220" y="50" as="geometry" />
         </mxCell>
-        <mxCell id="KEzxkBmdrdR_H2yFHy9K-8" parent="KEzxkBmdrdR_H2yFHy9K-5" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;div&gt;+ Constructor(): void&lt;/div&gt;+ VerFrente(): T&lt;div&gt;+ Encolar( dato: T): void&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;+ Desencolar(): T&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;+ Tamaño(): int&lt;/span&gt;&lt;/div&gt;&lt;div&gt;+ EstaVacia(): bool&lt;/div&gt;&lt;div&gt;+ RecorrerYExtraerContenido(): string&lt;/div&gt;" vertex="1">
+        <mxCell id="KEzxkBmdrdR_H2yFHy9K-8" parent="KEzxkBmdrdR_H2yFHy9K-5" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;div&gt;+ Constructor(): void&lt;/div&gt;+ VerFrente(): T&lt;div&gt;+ Encolar( dato: T): bool&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;+ Desencolar(): T?&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;+ Tamaño(): int&lt;/span&gt;&lt;/div&gt;&lt;div&gt;+ EstaVacia(): bool&lt;/div&gt;&lt;div&gt;+ RecorrerYExtraerContenido(): string&lt;/div&gt;" vertex="1">
           <mxGeometry height="112" width="220" y="58" as="geometry" />
         </mxCell>
         <mxCell id="KEzxkBmdrdR_H2yFHy9K-9" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" value="Registro" vertex="1">
