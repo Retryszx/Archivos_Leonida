@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace TDAs
+﻿namespace TDAs
 {
     public class Bicola<T> where T : class
     {

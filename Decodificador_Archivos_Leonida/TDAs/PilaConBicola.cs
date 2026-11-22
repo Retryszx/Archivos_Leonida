@@ -1,41 +1,37 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace TDAs
+﻿namespace TDAs
 {
     internal class PilaConBicola<T> where T : class
     {
-        private Bicola<T> bicolaBase;
+        private Bicola<T> BicolaBase;
 
         public PilaConBicola()
         {
-            bicolaBase = new Bicola<T>();
+            BicolaBase = new Bicola<T>();
         }
 
         public bool Apilar( T dato)
         {
-            return bicolaBase.AgregarAlFrente( dato );
+            return BicolaBase.AgregarAlFrente( dato );
         }
 
         public T? Desapilar()
         {
-            return bicolaBase.ExtraerFrente();
+            return BicolaBase.ExtraerFrente();
         }
 
         public T VerCima()
         {
-            return bicolaBase.VerFrente();
+            return BicolaBase.VerFrente();
         }
 
         public int Tamano()
         {
-            return bicolaBase.Contador;
+            return BicolaBase.Contador;
         }
 
         public bool EstaVacia()
         {
-            return bicolaBase.EstaVacia();
+            return BicolaBase.EstaVacia();
         }
 
         public string RecorrerYExtraerContenido()
