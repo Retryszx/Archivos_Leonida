@@ -44,7 +44,7 @@ namespace FasesDelProcesamiento
                         break;
 
                     default:
-                        throw new InvalidOperationException("ERROR: Se ha intentado procesar un registro en la FASE 5 desde la ColaGuardado, el cual tenia una operacion invalida.")
+                        throw new InvalidOperationException("ERROR: Se ha intentado procesar un registro en la FASE 5 desde la ColaGuardado, el cual tenia una operacion invalida.");
                 }
             }
 
