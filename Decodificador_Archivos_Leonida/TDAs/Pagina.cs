@@ -8,10 +8,12 @@ namespace TDAs
         public Image Imagen { get; set; }
         public string Descripcion { get; set; }
 
-        public Pagina(int numero, Image base64, string descripcion)
+        public Pagina(int numero, Image? imagenBitmap, string descripcion)
         {
+            if (imagenBitmap == null) throw new InvalidOperationException("ERROR: Se ha intentado crear una pagina con una imagen que vale NULL."); 
+
             Numero = numero;
-            Imagen = base64;
+            Imagen = imagenBitmap;
             Descripcion = descripcion;
         }
     }
