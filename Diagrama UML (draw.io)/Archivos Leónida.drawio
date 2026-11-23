@@ -84,7 +84,7 @@
         <mxCell id="KEzxkBmdrdR_H2yFHy9K-10" parent="KEzxkBmdrdR_H2yFHy9K-9" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ id: int&lt;div&gt;+ canal: int&lt;/div&gt;&lt;div&gt;+ operacion: string&lt;/div&gt;&lt;div&gt;+ payload: string&lt;/div&gt;" vertex="1">
           <mxGeometry height="69" width="160" y="26" as="geometry" />
         </mxCell>
-        <mxCell id="KEzxkBmdrdR_H2yFHy9K-13" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" value="Registro" vertex="1">
+        <mxCell id="KEzxkBmdrdR_H2yFHy9K-13" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" value="Pagina" vertex="1">
           <mxGeometry height="80" width="160" x="1180" y="480" as="geometry" />
         </mxCell>
         <mxCell id="KEzxkBmdrdR_H2yFHy9K-14" parent="KEzxkBmdrdR_H2yFHy9K-13" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ numero: int&lt;div&gt;+ imagen: Bitmap o SDI&lt;/div&gt;&lt;div&gt;+ descripcion: string&lt;/div&gt;" vertex="1">
