@@ -1,6 +1,6 @@
 ﻿namespace TDAs
 {
-    internal class PilaConBicola<T> where T : class
+    public class PilaConBicola<T>
     {
         private Bicola<T> BicolaBase;
 
@@ -14,7 +14,7 @@
             return BicolaBase.AgregarAlFrente( dato );
         }
 
-        public T? Desapilar()
+        public T Desapilar()
         {
             return BicolaBase.ExtraerFrente();
         }

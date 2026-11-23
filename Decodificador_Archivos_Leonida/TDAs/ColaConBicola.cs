@@ -1,6 +1,6 @@
 ﻿namespace TDAs
 {
-    public class ColaConBicola<T> where T : class
+    public class ColaConBicola<T>
     {
         private Bicola<T> BicolaBase;
 
@@ -14,7 +14,7 @@
             return BicolaBase.AgregarAlFinal(dato);
         }
 
-        public T? Desapilar()
+        public T Desapilar()
         {
             return BicolaBase.ExtraerFrente();
         }

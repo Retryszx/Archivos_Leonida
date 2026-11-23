@@ -1,6 +1,6 @@
 ﻿namespace TDAs
 {
-    public class Bicola<T> where T : class
+    public class Bicola<T>
     {
         public Nodo<T>? Frente { get; set; }
         public Nodo<T>? Final { get; set; }
@@ -72,9 +72,9 @@
             return true;
         }
 
-        public T? ExtraerFrente()
+        public T ExtraerFrente()
         {
-            if (EstaVacia()) return null;
+            if (EstaVacia()) throw new InvalidOperationException("ERROR: Se ha intentado extrae un elemento por el frente de una bicola vacia...");
 
             T datoRetornar = Frente!.Dato;
             Frente = Frente.Siguiente;
@@ -92,9 +92,9 @@
             return datoRetornar;
         }
 
-        public T? ExtraerFinal()
+        public T ExtraerFinal()
         {
-            if (EstaVacia()) return null;
+            if (EstaVacia()) throw new InvalidOperationException("ERROR: Se ha intentado extrae un elemento por el final de una bicola vacia...");
 
             T datoRetornar = Final!.Dato;
             Final = Final.Anterior;

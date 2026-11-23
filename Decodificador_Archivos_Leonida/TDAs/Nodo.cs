@@ -1,6 +1,6 @@
 ﻿namespace TDAs
 {
-    public class Nodo<T> where T : class
+    public class Nodo<T> 
     {
         public Nodo<T>? Anterior { get; set; }
         public Nodo<T>? Siguiente;
