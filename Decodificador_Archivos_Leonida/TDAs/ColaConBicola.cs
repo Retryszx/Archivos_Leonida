@@ -35,10 +35,9 @@
         }
 
         //No duplica los datos/elementos , solo crea otra cola que apunta hacia los mismos objetos originales (Registros, por ejemplo)
-        public ColaConBicola<T>? DuplicarCola()
+        public ColaConBicola<T> DuplicarCola()
         {
-            if (EstaVacia()) return null;
-
+            
             ColaConBicola<T> colaDuplicada = new ColaConBicola<T>();
             Nodo<T>? nodoAux = BicolaBase.Frente;
 
