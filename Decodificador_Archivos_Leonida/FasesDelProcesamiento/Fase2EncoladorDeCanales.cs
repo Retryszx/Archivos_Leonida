@@ -1,7 +1,7 @@
 ﻿using System.Text;
 using TDAs;
 
-namespace FasesDelProceso
+namespace FasesDelProcesamiento
 {
     public class Fase2EncoladorDeCanales
     {

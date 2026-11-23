@@ -1,6 +1,6 @@
 ﻿using System.Text;
 
-namespace FasesDelProceso
+namespace FasesDelProcesamiento
 {
     public class Fase1LectorDeArchivo
     {
