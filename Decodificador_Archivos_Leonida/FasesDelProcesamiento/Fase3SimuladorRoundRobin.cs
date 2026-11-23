@@ -6,24 +6,30 @@ namespace FasesDelProcesamiento
     {
         public ColaConBicola<Registro> ColaGuardado;
         public ColaConBicola<Registro> ColaEliminado;
+        private ColaConBicola<Registro> _canal1;
+        private ColaConBicola<Registro> _canal2;
+        private ColaConBicola<Registro> _canal3;
 
-        public Fase3SimuladorRoundRobin()
+        public Fase3SimuladorRoundRobin(ColaConBicola<Registro> canal1, ColaConBicola<Registro> canal2, ColaConBicola<Registro> canal3)
         {
             ColaGuardado = new();
             ColaEliminado = new();
+            _canal1 = canal1;
+            _canal2 = canal2;
+            _canal3 = canal3;
         }
 
-        public bool SimularRoundRobinYClasificarRegistros(ColaConBicola<Registro> canal1, ColaConBicola<Registro> canal2, ColaConBicola<Registro> canal3)
+        public bool SimularRoundRobinYClasificarRegistros()
         {
             Registro regAux;
             ColaConBicola<Registro> auxCanalTurnoActual;
             ColaConBicola<ColaConBicola<Registro>> colaCanales = new();
 
-            colaCanales.Encolar(canal1);
-            colaCanales.Encolar(canal2);
-            colaCanales.Encolar(canal3);
+            colaCanales.Encolar(_canal1);
+            colaCanales.Encolar(_canal2);
+            colaCanales.Encolar(_canal3);
 
-            while (!canal1.EstaVacia() || !canal2.EstaVacia() || !canal3.EstaVacia())
+            while (!_canal1.EstaVacia() || !_canal2.EstaVacia() || !_canal3.EstaVacia())
             {
                 auxCanalTurnoActual = colaCanales.Desencolar();
                 colaCanales.Encolar(auxCanalTurnoActual);

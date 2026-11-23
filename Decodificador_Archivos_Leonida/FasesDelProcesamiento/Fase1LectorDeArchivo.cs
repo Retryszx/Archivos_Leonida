@@ -6,21 +6,28 @@ namespace FasesDelProceso
     {
         public string TransmisionesTexto;
         public string VistaPreviaTexto;
+        private string _rutaArchivo;
 
-        public Fase1LectorDeArchivo()
+        public Fase1LectorDeArchivo(string direccionArchivoTransmisiones)
         {
             TransmisionesTexto = string.Empty;
             VistaPreviaTexto = string.Empty;
+            _rutaArchivo = direccionArchivoTransmisiones;
         }
 
-        public void LeerArchivoTransmisiones( string rutaArchivo)
+        public void ActuaizarRutaArchivo(string nuevaRuta)
         {
-            if (!File.Exists(rutaArchivo))
+            _rutaArchivo = nuevaRuta;
+        }
+
+        public void LeerArchivoTransmisiones()
+        {
+            if (!File.Exists(_rutaArchivo))
             {
-                throw new FileNotFoundException("No se encontró ningun archivo en la ruta: " + rutaArchivo);
+                throw new FileNotFoundException(message: "No se encontró ningun archivo en la ruta: " + _rutaArchivo);
             }
 
-            TransmisionesTexto = File.ReadAllText(rutaArchivo);
+            TransmisionesTexto = File.ReadAllText(_rutaArchivo);
             VistaPreviaTexto = ExtraerVistaPrevia(TransmisionesTexto);
         }
 

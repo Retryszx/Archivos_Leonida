@@ -5,27 +5,27 @@ namespace FasesDelProceso
 {
     public class Fase2EncoladorDeCanales
     {
-        public string TransmisionesTexto;
+        private  string _transmisionesTexto;
         public PilaConBicola<char> PilaSignosAgrupadores;
         public ColaConBicola<Registro> Canal1;
         public ColaConBicola<Registro> Canal2;
         public ColaConBicola<Registro> Canal3;
 
-        public Fase2EncoladorDeCanales()
+        public Fase2EncoladorDeCanales(string contenidoTexto)
         {
-            TransmisionesTexto = string.Empty;
+            _transmisionesTexto = contenidoTexto;
             PilaSignosAgrupadores = new PilaConBicola<char>();
             Canal1 = new ColaConBicola<Registro>();
             Canal2 = new ColaConBicola<Registro>();
             Canal3 = new ColaConBicola<Registro>();
         }
 
-        public bool CrearYEncolarRegistrosEnLosCanales(string textoConContenido)
+        public bool CrearYEncolarRegistrosEnLosCanales()
         {
             int contador = 0;
             char caracter;
             var sb = new StringBuilder();
-            using var sr = new StringReader(textoConContenido);
+            using var sr = new StringReader(_transmisionesTexto);
 
             Registro registroAux = new Registro();
 
