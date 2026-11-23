@@ -20,7 +20,7 @@ namespace FasesDelProceso
             Canal3 = new ColaConBicola<Registro>();
         }
 
-        public bool CrearYEncolarRegistros( string textoConContenido)
+        public bool CrearYEncolarRegistrosEnLosCanales(string textoConContenido)
         {
             int contador = 0;
             char caracter;
