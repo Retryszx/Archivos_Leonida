@@ -33,10 +33,5 @@
         {
             return BicolaBase.EstaVacia();
         }
-
-        public string RecorrerYExtraerContenido()
-        {
-            throw new NotImplementedException();
-        }
     }
 }

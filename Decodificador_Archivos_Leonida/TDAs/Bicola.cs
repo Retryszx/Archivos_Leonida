@@ -111,11 +111,5 @@
 
             return datoRetornar;
         }
-
-
-        public string RecorrerYExtraerContenido()
-        {
-            throw new NotImplementedException();
-        }
     }
 }

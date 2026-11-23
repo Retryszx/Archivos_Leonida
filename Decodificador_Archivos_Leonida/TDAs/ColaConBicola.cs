@@ -14,7 +14,7 @@
             return BicolaBase.AgregarAlFinal(dato);
         }
 
-        public T Desapilar()
+        public T Desencolar()
         {
             return BicolaBase.ExtraerFrente();
         }
@@ -34,9 +34,21 @@
             return BicolaBase.EstaVacia();
         }
 
-        public string RecorrerYExtraerContenido()
+        //No duplica los datos/elementos , solo crea otra cola que apunta hacia los mismos objetos originales (Registros, por ejemplo)
+        public ColaConBicola<T>? DuplicarCola()
         {
-            throw new NotImplementedException();
+            if (EstaVacia()) return null;
+
+            ColaConBicola<T> colaDuplicada = new ColaConBicola<T>();
+            Nodo<T>? nodoAux = BicolaBase.Frente;
+
+            while (nodoAux != null)
+            {
+                colaDuplicada.Encolar(nodoAux.Dato);
+                nodoAux = nodoAux.Siguiente;
+            }
+
+            return colaDuplicada;
         }
     }
 }
