@@ -36,7 +36,7 @@
             tbxCreditos = new TextBox();
             tbxNombres = new TextBox();
             flpBotones = new FlowLayoutPanel();
-            btnComenzarFase1 = new Button();
+            btnPrincipal = new Button();
             pnlMargenEntreCabeceraYContenido = new Panel();
             flpSeccionCabecera.SuspendLayout();
             pnlLblFaseActual.SuspendLayout();
@@ -90,9 +90,9 @@
             lblNombreFaseActual.ForeColor = Color.DarkSlateBlue;
             lblNombreFaseActual.Location = new Point(115, 10);
             lblNombreFaseActual.Margin = new Padding(10);
+            lblNombreFaseActual.MinimumSize = new Size(0, 40);
             lblNombreFaseActual.Name = "lblNombreFaseActual";
-            lblNombreFaseActual.Padding = new Padding(5);
-            lblNombreFaseActual.Size = new Size(288, 42);
+            lblNombreFaseActual.Size = new Size(278, 40);
             lblNombreFaseActual.TabIndex = 1;
             lblNombreFaseActual.Text = "¡Bienvenido al sistema!";
             lblNombreFaseActual.TextAlign = ContentAlignment.MiddleCenter;
@@ -121,12 +121,12 @@
             tbxCreditos.BorderStyle = BorderStyle.FixedSingle;
             tbxCreditos.Font = new Font("Segoe UI Black", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
             tbxCreditos.ImeMode = ImeMode.Off;
-            tbxCreditos.Location = new Point(25, 25);
+            tbxCreditos.Location = new Point(66, 25);
             tbxCreditos.Margin = new Padding(10);
             tbxCreditos.Multiline = true;
             tbxCreditos.Name = "tbxCreditos";
             tbxCreditos.ReadOnly = true;
-            tbxCreditos.Size = new Size(589, 42);
+            tbxCreditos.Size = new Size(619, 42);
             tbxCreditos.TabIndex = 0;
             tbxCreditos.TabStop = false;
             tbxCreditos.Text = "Proyecto N°1 Algoritmos y Estructuras de Datos 3";
@@ -140,7 +140,7 @@
             tbxNombres.BorderStyle = BorderStyle.FixedSingle;
             tbxNombres.Font = new Font("Segoe UI", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
             tbxNombres.ImeMode = ImeMode.Off;
-            tbxNombres.Location = new Point(112, 80);
+            tbxNombres.Location = new Point(168, 80);
             tbxNombres.Multiline = true;
             tbxNombres.Name = "tbxNombres";
             tbxNombres.ReadOnly = true;
@@ -154,25 +154,26 @@
             // flpBotones
             // 
             flpBotones.BackColor = Color.Transparent;
-            flpBotones.Controls.Add(btnComenzarFase1);
+            flpBotones.Controls.Add(btnPrincipal);
             flpBotones.FlowDirection = FlowDirection.RightToLeft;
             flpBotones.Location = new Point(18, 161);
             flpBotones.Name = "flpBotones";
-            flpBotones.Size = new Size(603, 90);
+            flpBotones.Size = new Size(715, 90);
             flpBotones.TabIndex = 3;
             // 
-            // btnComenzarFase1
+            // btnPrincipal
             // 
-            btnComenzarFase1.Anchor = AnchorStyles.Top;
-            btnComenzarFase1.BackColor = Color.Orange;
-            btnComenzarFase1.Font = new Font("Segoe UI Black", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnComenzarFase1.Location = new Point(210, 10);
-            btnComenzarFase1.Margin = new Padding(3, 10, 3, 3);
-            btnComenzarFase1.Name = "btnComenzarFase1";
-            btnComenzarFase1.Size = new Size(390, 77);
-            btnComenzarFase1.TabIndex = 1;
-            btnComenzarFase1.Text = "Comenzar Programa";
-            btnComenzarFase1.UseVisualStyleBackColor = false;
+            btnPrincipal.Anchor = AnchorStyles.Top;
+            btnPrincipal.AutoSize = true;
+            btnPrincipal.BackColor = Color.Orange;
+            btnPrincipal.Font = new Font("Segoe UI Black", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnPrincipal.Location = new Point(509, 3);
+            btnPrincipal.Name = "btnPrincipal";
+            btnPrincipal.Size = new Size(203, 73);
+            btnPrincipal.TabIndex = 1;
+            btnPrincipal.Text = "Comenzar Programa";
+            btnPrincipal.UseVisualStyleBackColor = false;
+            btnPrincipal.Click += btnComenzarFase1_Click;
             // 
             // pnlMargenEntreCabeceraYContenido
             // 
@@ -203,6 +204,7 @@
             flpSeccionContenido.ResumeLayout(false);
             flpSeccionContenido.PerformLayout();
             flpBotones.ResumeLayout(false);
+            flpBotones.PerformLayout();
             ResumeLayout(false);
         }
 
@@ -214,7 +216,7 @@
         private Panel pnlLblFaseActual;
         private Label lblFaseActual;
         private TextBox tbxCreditos;
-        private Button btnComenzarFase1;
+        private Button btnPrincipal;
         private Panel pnlAnchoMaximoParaCentrar;
         private TextBox tbxNombres;
         private FlowLayoutPanel flpBotones;
