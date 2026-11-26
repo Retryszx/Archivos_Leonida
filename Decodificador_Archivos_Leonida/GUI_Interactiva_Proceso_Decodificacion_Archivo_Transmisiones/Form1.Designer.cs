@@ -28,198 +28,258 @@
         /// </summary>
         private void InitializeComponent()
         {
-            flpSeccionCabecera = new FlowLayoutPanel();
-            pnlLblFaseActual = new Panel();
-            lblFaseActual = new Label();
-            lblNombreFaseActual = new Label();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
+            tlpSeccionCabecera = new TableLayoutPanel();
+            lblFase6 = new Label();
+            lblFase5 = new Label();
+            lblFase4 = new Label();
+            lblFase3 = new Label();
+            lblFase2 = new Label();
+            lblFase1 = new Label();
+            pnlColorFondoCabecera = new Panel();
+            flpSeccionBotones = new FlowLayoutPanel();
+            btnContinuarSecuencia = new Button();
             flpSeccionContenido = new FlowLayoutPanel();
-            tbxCreditos = new TextBox();
-            tbxNombres = new TextBox();
-            flpBotones = new FlowLayoutPanel();
-            btnPrincipal = new Button();
-            pnlMargenEntreCabeceraYContenido = new Panel();
-            flpSeccionCabecera.SuspendLayout();
-            pnlLblFaseActual.SuspendLayout();
+            lblNombres = new Label();
+            lblMensajeActual = new Label();
+            tlpSeccionCabecera.SuspendLayout();
+            pnlColorFondoCabecera.SuspendLayout();
+            flpSeccionBotones.SuspendLayout();
             flpSeccionContenido.SuspendLayout();
-            flpBotones.SuspendLayout();
             SuspendLayout();
             // 
-            // flpSeccionCabecera
+            // tlpSeccionCabecera
             // 
-            flpSeccionCabecera.BackColor = Color.MediumOrchid;
-            flpSeccionCabecera.Controls.Add(pnlLblFaseActual);
-            flpSeccionCabecera.Controls.Add(lblNombreFaseActual);
-            flpSeccionCabecera.Dock = DockStyle.Top;
-            flpSeccionCabecera.Location = new Point(20, 20);
-            flpSeccionCabecera.Name = "flpSeccionCabecera";
-            flpSeccionCabecera.Size = new Size(751, 60);
-            flpSeccionCabecera.TabIndex = 0;
+            tlpSeccionCabecera.AutoSize = true;
+            tlpSeccionCabecera.BackColor = Color.DarkOrchid;
+            tlpSeccionCabecera.ColumnCount = 6;
+            tlpSeccionCabecera.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 16.666666F));
+            tlpSeccionCabecera.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 16.666666F));
+            tlpSeccionCabecera.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 16.666666F));
+            tlpSeccionCabecera.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 16.666666F));
+            tlpSeccionCabecera.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 16.666666F));
+            tlpSeccionCabecera.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 16.666666F));
+            tlpSeccionCabecera.Controls.Add(lblFase6, 5, 0);
+            tlpSeccionCabecera.Controls.Add(lblFase5, 4, 0);
+            tlpSeccionCabecera.Controls.Add(lblFase4, 3, 0);
+            tlpSeccionCabecera.Controls.Add(lblFase3, 2, 0);
+            tlpSeccionCabecera.Controls.Add(lblFase2, 1, 0);
+            tlpSeccionCabecera.Controls.Add(lblFase1, 0, 0);
+            tlpSeccionCabecera.Dock = DockStyle.Top;
+            tlpSeccionCabecera.Location = new Point(0, 0);
+            tlpSeccionCabecera.MaximumSize = new Size(0, 60);
+            tlpSeccionCabecera.MinimumSize = new Size(0, 40);
+            tlpSeccionCabecera.Name = "tlpSeccionCabecera";
+            tlpSeccionCabecera.RowCount = 1;
+            tlpSeccionCabecera.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            tlpSeccionCabecera.Size = new Size(800, 40);
+            tlpSeccionCabecera.TabIndex = 0;
             // 
-            // pnlLblFaseActual
+            // lblFase6
             // 
-            pnlLblFaseActual.AutoSize = true;
-            pnlLblFaseActual.AutoSizeMode = AutoSizeMode.GrowAndShrink;
-            pnlLblFaseActual.BackColor = Color.LavenderBlush;
-            pnlLblFaseActual.Controls.Add(lblFaseActual);
-            pnlLblFaseActual.Location = new Point(10, 10);
-            pnlLblFaseActual.Margin = new Padding(10);
-            pnlLblFaseActual.MinimumSize = new Size(0, 40);
-            pnlLblFaseActual.Name = "pnlLblFaseActual";
-            pnlLblFaseActual.Size = new Size(85, 40);
-            pnlLblFaseActual.TabIndex = 0;
+            lblFase6.AutoSize = true;
+            lblFase6.BackColor = Color.FromArgb(64, 0, 64);
+            lblFase6.Dock = DockStyle.Fill;
+            lblFase6.Enabled = false;
+            lblFase6.ForeColor = Color.White;
+            lblFase6.Location = new Point(668, 3);
+            lblFase6.Margin = new Padding(3);
+            lblFase6.Name = "lblFase6";
+            lblFase6.Size = new Size(129, 34);
+            lblFase6.TabIndex = 11;
+            lblFase6.Text = "Fase 6";
+            lblFase6.TextAlign = ContentAlignment.MiddleCenter;
             // 
-            // lblFaseActual
+            // lblFase5
             // 
-            lblFaseActual.AutoSize = true;
-            lblFaseActual.BackColor = Color.Transparent;
-            lblFaseActual.Font = new Font("Segoe UI Black", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblFaseActual.ForeColor = Color.MidnightBlue;
-            lblFaseActual.Location = new Point(3, 5);
-            lblFaseActual.Name = "lblFaseActual";
-            lblFaseActual.Size = new Size(79, 30);
-            lblFaseActual.TabIndex = 1;
-            lblFaseActual.Text = "Fase X";
-            lblFaseActual.TextAlign = ContentAlignment.MiddleCenter;
+            lblFase5.AutoSize = true;
+            lblFase5.BackColor = Color.FromArgb(64, 0, 64);
+            lblFase5.Dock = DockStyle.Fill;
+            lblFase5.Enabled = false;
+            lblFase5.ForeColor = Color.White;
+            lblFase5.Location = new Point(535, 3);
+            lblFase5.Margin = new Padding(3);
+            lblFase5.Name = "lblFase5";
+            lblFase5.Size = new Size(127, 34);
+            lblFase5.TabIndex = 10;
+            lblFase5.Text = "Fase 5";
+            lblFase5.TextAlign = ContentAlignment.MiddleCenter;
             // 
-            // lblNombreFaseActual
+            // lblFase4
             // 
-            lblNombreFaseActual.AutoSize = true;
-            lblNombreFaseActual.BackColor = Color.LavenderBlush;
-            lblNombreFaseActual.Dock = DockStyle.Right;
-            lblNombreFaseActual.Font = new Font("Segoe UI", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblNombreFaseActual.ForeColor = Color.DarkSlateBlue;
-            lblNombreFaseActual.Location = new Point(115, 10);
-            lblNombreFaseActual.Margin = new Padding(10);
-            lblNombreFaseActual.MinimumSize = new Size(0, 40);
-            lblNombreFaseActual.Name = "lblNombreFaseActual";
-            lblNombreFaseActual.Size = new Size(278, 40);
-            lblNombreFaseActual.TabIndex = 1;
-            lblNombreFaseActual.Text = "¡Bienvenido al sistema!";
-            lblNombreFaseActual.TextAlign = ContentAlignment.MiddleCenter;
+            lblFase4.AutoSize = true;
+            lblFase4.BackColor = Color.FromArgb(64, 0, 64);
+            lblFase4.Dock = DockStyle.Fill;
+            lblFase4.Enabled = false;
+            lblFase4.ForeColor = Color.White;
+            lblFase4.Location = new Point(402, 3);
+            lblFase4.Margin = new Padding(3);
+            lblFase4.Name = "lblFase4";
+            lblFase4.Size = new Size(127, 34);
+            lblFase4.TabIndex = 9;
+            lblFase4.Text = "Fase 4";
+            lblFase4.TextAlign = ContentAlignment.MiddleCenter;
+            // 
+            // lblFase3
+            // 
+            lblFase3.AutoSize = true;
+            lblFase3.BackColor = Color.FromArgb(64, 0, 64);
+            lblFase3.Dock = DockStyle.Fill;
+            lblFase3.Enabled = false;
+            lblFase3.ForeColor = Color.White;
+            lblFase3.Location = new Point(269, 3);
+            lblFase3.Margin = new Padding(3);
+            lblFase3.Name = "lblFase3";
+            lblFase3.Size = new Size(127, 34);
+            lblFase3.TabIndex = 8;
+            lblFase3.Text = "Fase 3";
+            lblFase3.TextAlign = ContentAlignment.MiddleCenter;
+            // 
+            // lblFase2
+            // 
+            lblFase2.AutoSize = true;
+            lblFase2.BackColor = Color.FromArgb(64, 0, 64);
+            lblFase2.Dock = DockStyle.Fill;
+            lblFase2.Enabled = false;
+            lblFase2.ForeColor = Color.White;
+            lblFase2.Location = new Point(136, 3);
+            lblFase2.Margin = new Padding(3);
+            lblFase2.Name = "lblFase2";
+            lblFase2.Size = new Size(127, 34);
+            lblFase2.TabIndex = 7;
+            lblFase2.Text = "Fase 2";
+            lblFase2.TextAlign = ContentAlignment.MiddleCenter;
+            // 
+            // lblFase1
+            // 
+            lblFase1.AutoSize = true;
+            lblFase1.BackColor = Color.FromArgb(64, 0, 64);
+            lblFase1.Dock = DockStyle.Fill;
+            lblFase1.Enabled = false;
+            lblFase1.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblFase1.ForeColor = Color.White;
+            lblFase1.Location = new Point(3, 3);
+            lblFase1.Margin = new Padding(3);
+            lblFase1.Name = "lblFase1";
+            lblFase1.Size = new Size(127, 34);
+            lblFase1.TabIndex = 6;
+            lblFase1.Text = "Fase 1";
+            lblFase1.TextAlign = ContentAlignment.MiddleCenter;
+            // 
+            // pnlColorFondoCabecera
+            // 
+            pnlColorFondoCabecera.BackColor = Color.Fuchsia;
+            pnlColorFondoCabecera.Controls.Add(tlpSeccionCabecera);
+            pnlColorFondoCabecera.Dock = DockStyle.Top;
+            pnlColorFondoCabecera.Location = new Point(0, 0);
+            pnlColorFondoCabecera.MaximumSize = new Size(0, 60);
+            pnlColorFondoCabecera.MinimumSize = new Size(0, 40);
+            pnlColorFondoCabecera.Name = "pnlColorFondoCabecera";
+            pnlColorFondoCabecera.Size = new Size(800, 40);
+            pnlColorFondoCabecera.TabIndex = 1;
+            // 
+            // flpSeccionBotones
+            // 
+            flpSeccionBotones.BackColor = Color.Transparent;
+            flpSeccionBotones.Controls.Add(btnContinuarSecuencia);
+            flpSeccionBotones.Dock = DockStyle.Bottom;
+            flpSeccionBotones.FlowDirection = FlowDirection.RightToLeft;
+            flpSeccionBotones.Location = new Point(0, 370);
+            flpSeccionBotones.MaximumSize = new Size(0, 80);
+            flpSeccionBotones.Name = "flpSeccionBotones";
+            flpSeccionBotones.Size = new Size(800, 80);
+            flpSeccionBotones.TabIndex = 2;
+            // 
+            // btnContinuarSecuencia
+            // 
+            btnContinuarSecuencia.AutoSize = true;
+            btnContinuarSecuencia.BackColor = Color.DarkOrchid;
+            btnContinuarSecuencia.FlatStyle = FlatStyle.Popup;
+            btnContinuarSecuencia.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnContinuarSecuencia.ForeColor = Color.White;
+            btnContinuarSecuencia.Location = new Point(668, 5);
+            btnContinuarSecuencia.Margin = new Padding(20, 5, 20, 5);
+            btnContinuarSecuencia.MaximumSize = new Size(0, 60);
+            btnContinuarSecuencia.MinimumSize = new Size(0, 50);
+            btnContinuarSecuencia.Name = "btnContinuarSecuencia";
+            btnContinuarSecuencia.Padding = new Padding(5, 3, 5, 3);
+            btnContinuarSecuencia.Size = new Size(112, 50);
+            btnContinuarSecuencia.TabIndex = 0;
+            btnContinuarSecuencia.Text = "Comenzar";
+            btnContinuarSecuencia.UseVisualStyleBackColor = false;
+            btnContinuarSecuencia.Click += btnContinuarSecuencia_Click;
             // 
             // flpSeccionContenido
             // 
             flpSeccionContenido.AutoScroll = true;
-            flpSeccionContenido.BackColor = Color.DarkOrchid;
-            flpSeccionContenido.Controls.Add(tbxCreditos);
-            flpSeccionContenido.Controls.Add(tbxNombres);
-            flpSeccionContenido.Controls.Add(flpBotones);
+            flpSeccionContenido.Controls.Add(lblNombres);
+            flpSeccionContenido.Controls.Add(lblMensajeActual);
             flpSeccionContenido.Dock = DockStyle.Fill;
             flpSeccionContenido.FlowDirection = FlowDirection.TopDown;
-            flpSeccionContenido.Location = new Point(20, 95);
+            flpSeccionContenido.Location = new Point(0, 40);
             flpSeccionContenido.Name = "flpSeccionContenido";
-            flpSeccionContenido.Padding = new Padding(15);
-            flpSeccionContenido.Size = new Size(751, 288);
-            flpSeccionContenido.TabIndex = 1;
-            flpSeccionContenido.WrapContents = false;
-            flpSeccionContenido.ClientSizeChanged += flpSeccionContenido_ClientSizeChanged;
+            flpSeccionContenido.Size = new Size(800, 330);
+            flpSeccionContenido.TabIndex = 3;
             // 
-            // tbxCreditos
+            // lblNombres
             // 
-            tbxCreditos.Anchor = AnchorStyles.Top;
-            tbxCreditos.BackColor = Color.Pink;
-            tbxCreditos.BorderStyle = BorderStyle.FixedSingle;
-            tbxCreditos.Font = new Font("Segoe UI Black", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            tbxCreditos.ImeMode = ImeMode.Off;
-            tbxCreditos.Location = new Point(66, 25);
-            tbxCreditos.Margin = new Padding(10);
-            tbxCreditos.Multiline = true;
-            tbxCreditos.Name = "tbxCreditos";
-            tbxCreditos.ReadOnly = true;
-            tbxCreditos.Size = new Size(619, 42);
-            tbxCreditos.TabIndex = 0;
-            tbxCreditos.TabStop = false;
-            tbxCreditos.Text = "Proyecto N°1 Algoritmos y Estructuras de Datos 3";
-            tbxCreditos.TextAlign = HorizontalAlignment.Center;
-            tbxCreditos.WordWrap = false;
+            lblNombres.Font = new Font("Segoe UI Semibold", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblNombres.ForeColor = Color.Thistle;
+            lblNombres.Location = new Point(0, 0);
+            lblNombres.Margin = new Padding(0);
+            lblNombres.Name = "lblNombres";
+            lblNombres.Size = new Size(797, 193);
+            lblNombres.TabIndex = 0;
+            lblNombres.Text = resources.GetString("lblNombres.Text");
+            lblNombres.TextAlign = ContentAlignment.MiddleCenter;
             // 
-            // tbxNombres
+            // lblMensajeActual
             // 
-            tbxNombres.Anchor = AnchorStyles.Top;
-            tbxNombres.BackColor = Color.Pink;
-            tbxNombres.BorderStyle = BorderStyle.FixedSingle;
-            tbxNombres.Font = new Font("Segoe UI", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            tbxNombres.ImeMode = ImeMode.Off;
-            tbxNombres.Location = new Point(168, 80);
-            tbxNombres.Multiline = true;
-            tbxNombres.Name = "tbxNombres";
-            tbxNombres.ReadOnly = true;
-            tbxNombres.Size = new Size(414, 75);
-            tbxNombres.TabIndex = 0;
-            tbxNombres.TabStop = false;
-            tbxNombres.Text = "Leonor Gonzales V-32.790.980\r\nSergio Hernández V-32.475.533";
-            tbxNombres.TextAlign = HorizontalAlignment.Center;
-            tbxNombres.WordWrap = false;
-            // 
-            // flpBotones
-            // 
-            flpBotones.BackColor = Color.Transparent;
-            flpBotones.Controls.Add(btnPrincipal);
-            flpBotones.FlowDirection = FlowDirection.RightToLeft;
-            flpBotones.Location = new Point(18, 161);
-            flpBotones.Name = "flpBotones";
-            flpBotones.Size = new Size(715, 90);
-            flpBotones.TabIndex = 3;
-            // 
-            // btnPrincipal
-            // 
-            btnPrincipal.Anchor = AnchorStyles.Top;
-            btnPrincipal.AutoSize = true;
-            btnPrincipal.BackColor = Color.Orange;
-            btnPrincipal.Font = new Font("Segoe UI Black", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnPrincipal.Location = new Point(509, 3);
-            btnPrincipal.Name = "btnPrincipal";
-            btnPrincipal.Size = new Size(203, 73);
-            btnPrincipal.TabIndex = 1;
-            btnPrincipal.Text = "Comenzar Programa";
-            btnPrincipal.UseVisualStyleBackColor = false;
-            btnPrincipal.Click += btnComenzarFase1_Click;
-            // 
-            // pnlMargenEntreCabeceraYContenido
-            // 
-            pnlMargenEntreCabeceraYContenido.BackColor = Color.Transparent;
-            pnlMargenEntreCabeceraYContenido.Dock = DockStyle.Top;
-            pnlMargenEntreCabeceraYContenido.Location = new Point(20, 80);
-            pnlMargenEntreCabeceraYContenido.MaximumSize = new Size(0, 20);
-            pnlMargenEntreCabeceraYContenido.Name = "pnlMargenEntreCabeceraYContenido";
-            pnlMargenEntreCabeceraYContenido.Size = new Size(751, 15);
-            pnlMargenEntreCabeceraYContenido.TabIndex = 2;
+            lblMensajeActual.Font = new Font("Segoe UI Semibold", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblMensajeActual.ForeColor = Color.HotPink;
+            lblMensajeActual.Location = new Point(0, 193);
+            lblMensajeActual.Margin = new Padding(0);
+            lblMensajeActual.Name = "lblMensajeActual";
+            lblMensajeActual.Size = new Size(797, 108);
+            lblMensajeActual.TabIndex = 1;
+            lblMensajeActual.Text = "<Bienvenido a el Sistema Decodificador de Transmisiones>";
+            lblMensajeActual.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.Indigo;
-            ClientSize = new Size(791, 403);
+            BackColor = Color.FromArgb(15, 11, 15);
+            ClientSize = new Size(800, 450);
             Controls.Add(flpSeccionContenido);
-            Controls.Add(pnlMargenEntreCabeceraYContenido);
-            Controls.Add(flpSeccionCabecera);
+            Controls.Add(flpSeccionBotones);
+            Controls.Add(pnlColorFondoCabecera);
             Name = "Form1";
-            Padding = new Padding(20);
             Text = "Form1";
-            flpSeccionCabecera.ResumeLayout(false);
-            flpSeccionCabecera.PerformLayout();
-            pnlLblFaseActual.ResumeLayout(false);
-            pnlLblFaseActual.PerformLayout();
+            tlpSeccionCabecera.ResumeLayout(false);
+            tlpSeccionCabecera.PerformLayout();
+            pnlColorFondoCabecera.ResumeLayout(false);
+            pnlColorFondoCabecera.PerformLayout();
+            flpSeccionBotones.ResumeLayout(false);
+            flpSeccionBotones.PerformLayout();
             flpSeccionContenido.ResumeLayout(false);
-            flpSeccionContenido.PerformLayout();
-            flpBotones.ResumeLayout(false);
-            flpBotones.PerformLayout();
             ResumeLayout(false);
         }
 
         #endregion
 
-        private FlowLayoutPanel flpSeccionCabecera;
+        private TableLayoutPanel tlpSeccionCabecera;
+        private Panel pnlColorFondoCabecera;
+        private Label lblFase1;
+        private Label lblFase6;
+        private Label lblFase5;
+        private Label lblFase4;
+        private Label lblFase3;
+        private Label lblFase2;
+        private FlowLayoutPanel flpSeccionBotones;
+        private Button btnContinuarSecuencia;
         private FlowLayoutPanel flpSeccionContenido;
-        private Panel pnlMargenEntreCabeceraYContenido;
-        private Panel pnlLblFaseActual;
-        private Label lblFaseActual;
-        private TextBox tbxCreditos;
-        private Button btnPrincipal;
-        private Panel pnlAnchoMaximoParaCentrar;
-        private TextBox tbxNombres;
-        private FlowLayoutPanel flpBotones;
-        private Label lblNombreFaseActual;
+        private Label lblNombres;
+        private Label lblMensajeActual;
     }
 }
