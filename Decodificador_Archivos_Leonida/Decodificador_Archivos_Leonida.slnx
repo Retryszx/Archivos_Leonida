@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="Consola_De_Prueba_De_Librerias/Consola_De_Prueba_De_Librerias.csproj" Id="13ae3561-c5ee-4b39-ba84-919f06012718" />
   <Project Path="FasesDelProcesamiento/FasesDelProcesamiento.csproj" Id="b83f2bf2-81db-4245-aec1-9bf86d23d26b" />
   <Project Path="GUI_Interactiva_Proceso_Decodificacion_Archivo_Transmisiones/GUI_Interactiva_Proceso_Decodificacion_Archivo_Transmisiones.csproj" Id="a9d8ec63-650d-46df-a6fd-9e39e30e9eb0" />
   <Project Path="TDAs/TDAs.csproj" Id="1bcd52ef-e2b6-4c24-a4fe-db4cc3db2da4" />

@@ -7,7 +7,7 @@ namespace FasesDelProcesamiento
         private Bicola<Pagina> _bicolaPaginas;
         private string _audioBase64;
 
-        Fase6Carrusel(Bicola<Pagina> bicolaPaginas, string audioBase64)
+        public Fase6Carrusel(Bicola<Pagina> bicolaPaginas, string audioBase64)
         {
             _bicolaPaginas = bicolaPaginas;
             _audioBase64 = audioBase64;
@@ -25,7 +25,7 @@ namespace FasesDelProcesamiento
             return VerPaginaActual();
         }
 
-        private Pagina VerPaginaActual()
+        public Pagina VerPaginaActual()
         {
             return _bicolaPaginas.VerFrente();
         }

@@ -1,4 +1,5 @@
 ﻿using System.Drawing;
+using System.Text;
 using TDAs;
 
 namespace FasesDelProcesamiento
@@ -38,9 +39,9 @@ namespace FasesDelProcesamiento
                         break;
 
                     case "TEXTO":
-                        auxPagina = new(contadorIndice, imagenActual, regAux.Payload);
+                        auxPagina = new(contadorIndice, imagenActual, InvertirTexto(regAux.Payload));
                         contadorIndice++;
-                        BicolaPaginas.AgregarAlFrente(auxPagina);
+                        BicolaPaginas.AgregarAlFinal(auxPagina);
                         break;
 
                     default:
@@ -62,5 +63,26 @@ namespace FasesDelProcesamiento
             }
         }
 
+        private string InvertirTexto(string textoAInvertir)
+        {
+            using var stringReader = new StringReader(textoAInvertir);
+            PilaConBicola<char> pilaInversion = new();
+            int codigo;
+            char c;
+            var stringBuilderTextoInvertido = new StringBuilder();
+
+            while((codigo = stringReader.Read()) != -1)
+            {
+                c = (char)codigo;
+                pilaInversion.Apilar(c);
+            }
+
+            while (!pilaInversion.EstaVacia())
+            {
+                stringBuilderTextoInvertido.Append(pilaInversion.Desapilar());
+            }
+
+            return stringBuilderTextoInvertido.ToString();
+        }
     }
 }

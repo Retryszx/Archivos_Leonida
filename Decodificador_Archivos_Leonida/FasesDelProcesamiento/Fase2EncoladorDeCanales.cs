@@ -24,13 +24,15 @@ namespace FasesDelProcesamiento
         {
             int contador = 0;
             char caracter;
+            int codigo;
             var sb = new StringBuilder();
             using var sr = new StringReader(_transmisionesTexto);
 
             Registro registroAux = new Registro();
 
-            while ( (caracter = (char)sr.Read()) != -1)
+            while ( (codigo = sr.Read()) != -1)
             {
+                caracter = (char)codigo;
                 //CASO 1
                 //Si es un signo de apertura.
                 if ( EsApertura(caracter))
