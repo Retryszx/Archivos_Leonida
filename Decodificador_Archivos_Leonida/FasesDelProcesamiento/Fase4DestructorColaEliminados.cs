@@ -30,10 +30,5 @@ namespace FasesDelProcesamiento
 
             return sb.ToString();
         }
-
-        public ColaConBicola<Registro> DuplicarColaEliminado()
-        {
-            return ColaEliminado.DuplicarCola();
-        }
     }
 }
