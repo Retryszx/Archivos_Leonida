@@ -6,7 +6,6 @@ using System.Text;
 namespace Auxiliares
 {
 
-    // Compatible desde .NET Framework 4.x hasta .NET 10 — CERO paquetes NuGet
     public static class AudioPlayer
     {
         [DllImport("winmm.dll")]

@@ -1,5 +1,6 @@
 ﻿using Auxiliares;
 using FasesDelProcesamiento;
+using Microsoft.Win32;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -19,20 +20,14 @@ namespace GUI_Interactiva_Proceso_Decodificacion_Archivo_Transmisiones
         public FormInicio()
         {
             InitializeComponent();
-
-            panelFase6.VisibleChanged += FormInicio_VisibleChanged;
         }
 
         private Fase1LectorDeArchivo Fase1;
         private Fase2EncoladorDeCanales Fase2;
-        private ColaConBicola<Registro> colaAux;
-
-        Registro regAux;
         private Fase3SimuladorRoundRobin Fase3;
         private Fase4DestructorColaEliminados Fase4;
         private Fase5CreadorDeHistoria Fase5;
         private Fase6Carrusel Fase6;
-        Pagina paginaAux;
 
         private void btnCargarArchivo_Click(object sender, EventArgs e)
         {
@@ -107,24 +102,17 @@ namespace GUI_Interactiva_Proceso_Decodificacion_Archivo_Transmisiones
             panelFase3.Visible = false;
             panelFase4.Visible = true;
 
-            //Mostrar cola Eliminado
-            colaAux = Fase3.ColaEliminado.DuplicarCola();
-
+            Fase4 = new(Fase3.ColaEliminado);
 
             //Verificar que la cola de eliminados no esté vacía antes de intentar duplicarla
-            if (colaAux.EstaVacia())
+            if (Fase4.ColaEliminado.EstaVacia())
             {
                 MessageBox.Show("La cola de eliminados está vacía. No hay registros para mostrar.", "Aviso", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
             else
             {
-                while (!colaAux.EstaVacia())
-                {
-                    regAux = colaAux.Desencolar();
-                    dgvVerColaEliminado.Rows.Add(regAux.Id, regAux.Canal, regAux.Operacion, regAux.Payload.Substring(0, Math.Min(150, regAux.Payload.Length)));
-                    //Console.WriteLine($"Id: {regAux.Id} / Canal: {regAux.Canal} / Operacion: {regAux.Operacion} / Payload: {regAux.Payload}\n");
-                }
+                MostrarColaDeRegistrosEnTabla(Fase4.ColaEliminado, dgvVerColaDestruir);
             }
 
 
@@ -141,104 +129,115 @@ namespace GUI_Interactiva_Proceso_Decodificacion_Archivo_Transmisiones
             Fase6 = new(Fase5.BicolaPaginas, Fase5.AudioBase64);
             panelFase5.Visible = false;
             panelFase6.Visible = true;
+
+            //Se llama al auxiliar encargado de reproducir el audio de fondo, y se le da el Audio en formato BaseX64.
+            AudioPlayer.ReproducirBase64(Fase6.ObtenerAudioBase64());
+
+            //Se actualiza la primera pagina del Carrusel
+            Pagina paginaAux = Fase6.VerPaginaActual();
+
+            lblDescripcionPaginaActual.Text = paginaAux.Descripcion;
+            picImagenPaginaActual.Image = paginaAux.Imagen;
+            picImagenPaginaActual.SizeMode = PictureBoxSizeMode.Zoom;
         }
 
         private void btnExtraerDatosHaciaCanales_Click(object sender, EventArgs e)
         {
-            rtbTransmisionesVistaPrevia.Text = Fase1.TransmisionesTexto;
-
             Fase2 = new Fase2EncoladorDeCanales(Fase1.TransmisionesTexto);
             Fase2.CrearYEncolarRegistrosEnLosCanales();
 
-            //ColaConBicola<Registro> colaAux = Fase2.Canal1.DuplicarCola();// Fase2.Canal1.DuplicarCola();
-            colaAux = Fase2.Canal1.DuplicarCola();
+            //Se rellenan las tablas con los datos de los Canales correspondientes:
+            MostrarColaDeRegistrosEnTabla(Fase2.Canal1, dgvVerCanal1);
+            MostrarColaDeRegistrosEnTabla(Fase2.Canal2, dgvVerCanal2);
+            MostrarColaDeRegistrosEnTabla(Fase2.Canal3, dgvVerCanal3);
 
-            MessageBox.Show("El proceso y la carga de datos finalizaron correctamente.", "Aviso", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            // Fase2.Canal1.DuplicarCola();
-            //Registro regAux;
+            MessageBox.Show(
+                "El proceso y la carga de datos finalizaron correctamente.",
+                "Aviso",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Information
+                );
 
-            while (!colaAux.EstaVacia())
-            {
-                regAux = colaAux.Desencolar();
-                /*
-                //Si operador es igual a IMAGEN muestra la longitud y los primeros 150 caracteres de playload en un mensaje de advertencia.
-                if (regAux.Operacion == "IMAGEN")
-                {
-                    MessageBox.Show($"Longitud del payload: {regAux.Payload.Length}\nContenido del payload: {regAux.Payload.Substring(0, Math.Min(150, regAux.Payload.Length))}", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                }*/
-
-                //Console.WriteLine($"Id: {regAux.Id} / Canal: {regAux.Canal} / Operacion: {regAux.Operacion} / Payload: {regAux.Payload}\n");
-                dgvVerCanal1.Rows.Add(regAux.Id, regAux.Canal, regAux.Operacion, regAux.Payload.Substring(0, Math.Min(150, regAux.Payload.Length)));
-            }
-
-            colaAux = Fase2.Canal2.DuplicarCola();
-            while (!colaAux.EstaVacia())
-            {
-                regAux = colaAux.Desencolar();
-                //Console.WriteLine($"Id: {regAux.Id} / Canal: {regAux.Canal} / Operacion: {regAux.Operacion} / Payload: {regAux.Payload}\n");
-                dgvVerCanal2.Rows.Add(regAux.Id, regAux.Canal, regAux.Operacion, regAux.Payload.Substring(0, Math.Min(150, regAux.Payload.Length)));
-            }
-
-            colaAux = Fase2.Canal3.DuplicarCola();
-            while (!colaAux.EstaVacia())
-            {
-                regAux = colaAux.Desencolar();
-                //Console.WriteLine($"Id: {regAux.Id} / Canal: {regAux.Canal} / Operacion: {regAux.Operacion} / Payload: {regAux.Payload}\n");
-                dgvVerCanal3.Rows.Add(regAux.Id, regAux.Canal, regAux.Operacion, regAux.Payload.Substring(0, Math.Min(150, regAux.Payload.Length)));
-            }
-
-            //Mostrar los registros en el DataGridView
-            //No se puede mostrar la cola directamente en el DataGridView
-            //Se debe determinar cómo se desea mostrar los registros en el DataGridView. Agregando un metodo para obtener una lista de registros desde la cola y luego asignar esa lista como fuente de datos del DataGridView.
-            //MostrarCola(Fase2.Canal1); //--------------------Revisar este metodo para mostrar los registros en el DataGridView
+            //Se desabilita el boton EXTRAER
+            btnExtraerDatosHaciaCanales.Enabled = false;
 
             //Se habilita el boton para ir a la Fase 3
             btnIrFase3.Enabled = true;
         }
 
-        private void button9_Click(object sender, EventArgs e)
+        private void btnVerColaGuardado_Click(object sender, EventArgs e)
         {
-            //Mostrar cola Guardado
-            colaAux = Fase3.ColaGuardado.DuplicarCola();
-            //Console.WriteLine("Registros de COLA GUARDADO:\n");
-            while (!colaAux.EstaVacia())
+            //Mostrar Cola Guardado
+            MostrarColaDeRegistrosEnTabla(Fase3.ColaGuardado, dgvVerColaGuardado);
+
+            //Se inhabilita el boton
+            btnVerColaGuardado.Enabled = false;
+
+            //Si ya se mostraron las dos Colas de esa Fase 3, se habilita el boton para pasar a la Fase 4.
+            //Se verifica entonces si el otro boton ya fue desabilitado.
+            if (btnVerColaEliminado.Enabled == false)
             {
-                regAux = colaAux.Desencolar();
-                dataGridView4.Rows.Add(regAux.Id, regAux.Canal, regAux.Operacion, regAux.Payload.Substring(0, Math.Min(150, regAux.Payload.Length)));
-                //Console.WriteLine($"Id: {regAux.Id} / Canal: {regAux.Canal} / Operacion: {regAux.Operacion} / Payload: {regAux.Payload}\n");
+                btnIrFase4.Enabled = true;
             }
         }
 
-        private void button10_Click(object sender, EventArgs e)
+        private void btnVerColaEliminado_Click(object sender, EventArgs e)
         {
-            colaAux = Fase3.ColaEliminado.DuplicarCola();
-            //Console.WriteLine("Registros de COLA ELIMINADO:\n");
-            while (!colaAux.EstaVacia())
+            //Mostrar Cola Eliminado
+            MostrarColaDeRegistrosEnTabla(Fase3.ColaEliminado, dgvVerColaEliminado);
+
+            //Se inhabilita el boton
+            btnVerColaEliminado.Enabled = false;
+
+            //Si ya se mostraron las dos Colas de esa Fase 3, se habilita el boton para pasar a la Fase 4.
+            //Se verifica entonces si el otro boton ya fue desabilitado.
+            if (btnVerColaGuardado.Enabled == false)
             {
-                regAux = colaAux.Desencolar();
-                dataGridView5.Rows.Add(regAux.Id, regAux.Canal, regAux.Operacion, regAux.Payload.Substring(0, Math.Min(150, regAux.Payload.Length)));
-                //Console.WriteLine($"Id: {regAux.Id} / Canal: {regAux.Canal} / Operacion: {regAux.Operacion} / Payload: {regAux.Payload}\n");
+                btnIrFase4.Enabled = true;
             }
         }
 
         private void btnDestruirColaEliminado_Click(object sender, EventArgs e)
         {
-            Fase4 = new(Fase3.ColaEliminado);
+
             //Se pregunta si se desea eliminar la cola de eliminados y en funcion de la respuesta se procede a eliminarla y generar el reporte de eliminados
             var result = MessageBox.Show("¿Desea eliminar la cola de eliminados y generar el reporte?", "Confirmación", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+            //Si responde que sí, se procede:
             if (result == DialogResult.Yes)
             {
                 string Reporte = Fase4.EliminarYGenerarReporte();
-                //Se limpian los datos del DataGridView de eliminados
-                dgvVerColaEliminado.Rows.Clear();
-                // Mostrar el reporte en un MessageBox
-                MessageBox.Show(Reporte, "Reporte de Eliminados", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
+                //Se limpian los datos del DataGridView de eliminados
+                dgvVerColaDestruir.Rows.Clear();
+
+                // Mostrar el reporte en un MessageBox
+                MessageBox.Show(
+                    Reporte,
+                    "Reporte de Eliminados",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information
+                    );
+
+                //Se desabilita el boton de DESTRUIR
+                btnDestruirColaEliminado.Enabled = false;
+                //Se habilita el boton para pasar a la Fase 5
+                btnIrFase5.Enabled = true;
             }
 
+            //Si responde que no:
+            if (result == DialogResult.No)
+            {
+                MessageBox.Show(
+                    "No se puede avanzar a la siguiente fase hasta que la Cola de Eliminados sea destruida...",
+                    "Paso importante",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
+                    );
+            }
         }
 
-        private void button12_Click(object sender, EventArgs e)
+        private void btnCrearPaginasCarrusel_Click(object sender, EventArgs e)
         {
             Fase5 = new(Fase3.ColaGuardado);
             Fase5.DecodificarPaginasYAudio();
@@ -249,46 +248,75 @@ namespace GUI_Interactiva_Proceso_Decodificacion_Archivo_Transmisiones
                 // Se informa que el preoceso finalizó correctamente.
                 MessageBox.Show("El proceso de decodificación de páginas y audio finalizó correctamente.", "Proceso Completado", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
+
+            btnIrAlCarrusel.Enabled = true;
         }
 
-
-        private void FormInicio_VisibleChanged(object? sender, EventArgs e)
+        private void btnVerPaginaSiguiente_Click(object sender, EventArgs e)
         {
-            if (panelFase6.Visible)
-            {
-                string AudioBase64 = Fase6.ObtenerAudioBase64();
-                paginaAux = Fase6.VerPaginaActual();
+            VerPaginaSiguiente();
+        }
 
-                picImagenPaginaActual.Image = paginaAux.Imagen;
-                picImagenPaginaActual.SizeMode = PictureBoxSizeMode.Zoom;
-                AudioPlayer.ReproducirBase64(AudioBase64);
+        private void btnVerPaginaAnterior_Click(object sender, EventArgs e)
+        {
+            VerPaginaAnterior();
+        }
+
+        protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+        {
+            if (pnlCarrusel.Visible == true)
+            {
+                if (keyData == Keys.Right)
+                {
+                    VerPaginaSiguiente();
+                    return true;
+                }
+                if (keyData == Keys.Left)
+                {
+                    VerPaginaAnterior();
+                    return true;
+                }
+            }
+
+            return base.ProcessCmdKey(ref msg, keyData);
+        }
+
+        private void VerPaginaSiguiente()
+        {
+            Pagina paginaActual = Fase6.PasarYVerSiguientePagina();
+
+            lblDescripcionPaginaActual.Text = paginaActual.Descripcion;
+
+            picImagenPaginaActual.Image = paginaActual.Imagen;
+            picImagenPaginaActual.SizeMode = PictureBoxSizeMode.Zoom;
+        }
+
+        private void VerPaginaAnterior()
+        {
+            Pagina paginaActual = Fase6.PasarYVerAnteriorPagina();
+
+            lblDescripcionPaginaActual.Text = paginaActual.Descripcion;
+
+            picImagenPaginaActual.Image = paginaActual.Imagen;
+            picImagenPaginaActual.SizeMode = PictureBoxSizeMode.Zoom;
+        }
+
+        private void MostrarColaDeRegistrosEnTabla(ColaConBicola<Registro> colaRegistros, DataGridView tablaRegistros)
+        {
+            ColaConBicola<Registro> colaDesechable = colaRegistros.DuplicarCola();
+            Registro registroAux;
+            //Se agregan tantas filas como registros tenga la cola. Cada campo corresponde a una de las 4 columnas.
+            while (!colaDesechable.EstaVacia())
+            {
+                registroAux = colaDesechable.Desencolar();
+
+                tablaRegistros.Rows.Add(registroAux.Id, registroAux.Canal, registroAux.Operacion, registroAux.Payload.Substring(0, Math.Min(150, registroAux.Payload.Length)));
             }
         }
 
-        private void button15_Click(object sender, EventArgs e)
+        private void FormInicio_FormClosed(object sender, FormClosedEventArgs e)
         {
-            //byte[] bytes = Convert.FromBase64String(reg.Payload);
-            //File.WriteAllBytes("imagen_guardada.jpg", bytes);
-        }
-
-        private void button14_Click(object sender, EventArgs e)
-        {
-
-
-            lblDescripcionPaginaActual.Text = Fase6.PasarYVerSiguientePagina().Descripcion;
-            paginaAux = Fase6.VerPaginaActual();
-
-            picImagenPaginaActual.Image = paginaAux.Imagen;
-            picImagenPaginaActual.SizeMode = PictureBoxSizeMode.Zoom;
-        }
-
-        private void button13_Click(object sender, EventArgs e)
-        {
-            lblDescripcionPaginaActual.Text = Fase6.PasarYVerAnteriorPagina().Descripcion;
-            paginaAux = Fase6.VerPaginaActual();
-
-            picImagenPaginaActual.Image = paginaAux.Imagen;
-            picImagenPaginaActual.SizeMode = PictureBoxSizeMode.Zoom;
+            AudioPlayer.Detener();
         }
     }
 }
