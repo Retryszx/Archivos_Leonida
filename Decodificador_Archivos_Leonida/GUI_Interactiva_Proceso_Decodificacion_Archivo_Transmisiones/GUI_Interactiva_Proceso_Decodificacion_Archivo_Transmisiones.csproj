@@ -8,4 +8,10 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\Auxiliares\Auxiliares.csproj" />
+    <ProjectReference Include="..\FasesDelProcesamiento\FasesDelProcesamiento.csproj" />
+    <ProjectReference Include="..\TDAs\TDAs.csproj" />
+  </ItemGroup>
+
 </Project>
